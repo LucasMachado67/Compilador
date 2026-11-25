@@ -7,7 +7,7 @@ ParserName = Sintatico
 SemanticName = Semantico
 ScannerCaseSensitive = true
 ScannerTable = Compact
-Input = Stream
+Input = String
 Parser = LL
 #RegularDefinitions
 // definições regulares
@@ -119,11 +119,11 @@ constante_string :! \"[^\n\""\"]*\"
 <programa> ::= module #101 <declaracao_variaveis> "{" <lista_comandos> "}" #102;
 
 <declaracao_variaveis> ::= <lista_variaveis> | î;
-<lista_variaveis> ::= <identificador> #103 <resto_variaveis>;
-<resto_variaveis> ::= "," <identificador> #103 <resto_variaveis> | î;
+<lista_variaveis> ::= <identificador> <resto_variaveis>;
+<resto_variaveis> ::= "," <identificador> <resto_variaveis> | î;
 
 
-<identificador> ::= int <id_opcional> | float <id_opcional> | string <id_opcional> | bool <id_opcional>;
+<identificador> ::= int #103 <id_opcional> | float #103 <id_opcional> | string #103 <id_opcional> | bool #103 <id_opcional>;
 <id_opcional> ::= #104 î | "[" constante_int #105 "]";
 
 
@@ -133,14 +133,14 @@ constante_string :! \"[^\n\""\"]*\"
 
 <identificador_uso>::= int | float | string | bool ;
 <atribuicao> ::= <identificador_uso> #103 <resto_atribuicao>;
-<resto_atribuicao> ::= "<-" <expressao>  #106 | #107 "[" <expressao> "]" #134 #103 "<-" <expressao> #106;
+<resto_atribuicao> ::= "<-" <expressao>  #106 | #107 "[" <expressao> "]" #134 "<-" <expressao> #106;
 
 <entrada> ::= in "(" <lista_identificadores> ")"; 
 <lista_identificadores> ::= <id_exp> <resto_identificadores>;
 <resto_identificadores> ::= "," <id_exp> <resto_identificadores> | î;
 
-<id_exp> ::= <identificador_uso> #103 <resto_id_exp>;
-<resto_id_exp> ::= #107 "[" <expressao> "]" #134 #108 | î;
+<id_exp> ::= <identificador_uso> #103 <resto_id_exp> #108;
+<resto_id_exp> ::= #107 "[" <expressao> "]" #134 | î;
 
 
 <saida> ::= out "(" <lista_expressoes> ")";
@@ -153,7 +153,7 @@ constante_string :! \"[^\n\""\"]*\"
 <opcional_true> ::= isTrueDo #112 "{" <lista_comandos> "}" | î;
  
 <repeticao> ::= #113 while "(" <expressao> ")" <tipo_repeticao>;
-<tipo_repeticao> ::= isTrueDo #114 "{" <lista_comandos> "}" | isFalseDo #114 "{" <lista_comandos> "}" #115;
+<tipo_repeticao> ::= isTrueDo #114 "{" <lista_comandos> "}" #115 | isFalseDo #114 "{" <lista_comandos> "}" #115;
 
 
 <expressao> ::= <termo_logico> <expressao_> ;

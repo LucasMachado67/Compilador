@@ -3,6 +3,8 @@ package projeto.compilador.view;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,7 +19,7 @@ import projeto.compilador.classes.SemanticError;
 import projeto.compilador.classes.Semantico;
 import projeto.compilador.classes.Sintatico;
 import projeto.compilador.classes.SyntaticError;
-import projeto.compilador.classes.Token;
+// import projeto.compilador.classes.Token;
 import projeto.compilador.utils.NumberedBorder;
 
 public class Interface extends JFrame {
@@ -157,6 +159,7 @@ public class Interface extends JFrame {
 				editorCodigo.setText("");
 				areaMensagens.setText("");
 				lblStatusInfo.setText("");
+				arquivoAtual = null;
 			}
 		});
 		KeyStroke keyNew = KeyStroke.getKeyStroke("control N");
@@ -303,25 +306,6 @@ public class Interface extends JFrame {
 				List<String> tokensAcumulados = new ArrayList<>();
 				boolean erroOcorrido = false;
 				try {
-//					Token t = null;
-//					while ( (t = lexico.nextToken()) != null ) {
-//				           System.out.println(t.getLexeme()); 
-//				           
-//				           if (t.getId() == Constants.DOLLAR) {
-//				               break;
-//				           }
-//				           
-//				           //2 - Apresentar a lista de tokens
-//				           int linha = calcularLinha(codigoFonte, t.getPosition());
-//				           if (t.getId() == Constants.t_pr) {
-//								erroOcorrido = true;
-//								mostrarErro(linha, t.getLexeme() + " palavra reservada inválida");
-//								break;
-//							}
-//				           String classePorExtenso = obterClassePorExtenso(t.getId());
-//				           String linhaFormatada = "Linha " + linha + " | " + classePorExtenso + " | " + t.getLexeme();
-//				           tokensAcumulados.add(linhaFormatada);	   
-//				      }
 					sintatico.parse(lexico, semantico);
 					
 				   }
@@ -345,9 +329,30 @@ public class Interface extends JFrame {
 				if (!erroOcorrido) {
 					StringBuilder sb = new StringBuilder();
 
-					for (String tokenStr : tokensAcumulados) {
-						sb.append(tokenStr).append("\n");
+					String codigoObjeto = semantico.getCodigoObjeto();
+		
+					if (arquivoAtual == null){
+						btnSalvar.doClick();
 					}
+					//Se o usuário cancelar o salvar
+					if (arquivoAtual == null) {
+						return;
+					}
+					String nomeArquivo = arquivoAtual.getName().substring(0, arquivoAtual.getName().lastIndexOf("."));
+
+					String nomeArquivoIL = nomeArquivo + ".il";
+
+					File pasta = arquivoAtual.getParentFile();
+					File arquivoIL = new File(pasta, nomeArquivoIL);
+
+					try(FileWriter writer = new FileWriter(arquivoIL)){
+						
+						writer.write(codigoObjeto);
+
+					} catch (IOException e1) {
+						e1.printStackTrace();
+					}
+
 
 					sb.append("\nprograma compilado com sucesso");
 					areaMensagens.setText(sb.toString());
@@ -475,39 +480,39 @@ public class Interface extends JFrame {
 	 * Converte as mensagens geradas pelo GALS para as mensagens exigidas
 	 * no enunciado da parte 2.
 	 */
-	private String adaptarMensagemErroLexico(LexicalError erro, String codigoFonte) {
-		String mensagem = erro.getMessage() == null ? "" : erro.getMessage();
+	// private String adaptarMensagemErroLexico(LexicalError erro, String codigoFonte) {
+	// 	String mensagem = erro.getMessage() == null ? "" : erro.getMessage();
 
-		if (mensagem.contains("constante_string")) {
-			return "constante _string inválida";
-		}
+	// 	if (mensagem.contains("constante_string")) {
+	// 		return "constante _string inválida";
+	// 	}
 		
-		if (mensagem.contains("constante_float")) {
-			return "constante _float inválida";
-		}
+	// 	if (mensagem.contains("constante_float")) {
+	// 		return "constante _float inválida";
+	// 	}
 		
-		if (mensagem.contains("constante_int")) {
-			return "constante _int inválida";
-		}
+	// 	if (mensagem.contains("constante_int")) {
+	// 		return "constante _int inválida";
+	// 	}
 		
-		if(mensagem.contains("constante_bool")) {
-			return "constante _bool inválida";
-		}
+	// 	if(mensagem.contains("constante_bool")) {
+	// 		return "constante _bool inválida";
+	// 	}
 		
-		if (mensagem.contains("<ignorar>")) {
-			return "comentário inválido ou não finalizado";
-		}
+	// 	if (mensagem.contains("<ignorar>")) {
+	// 		return "comentário inválido ou não finalizado";
+	// 	}
 
-		if (mensagem.contains("Caractere não esperado")) {
-			int posicao = erro.getPosition();
+	// 	if (mensagem.contains("Caractere não esperado")) {
+	// 		int posicao = erro.getPosition();
 
-			if (codigoFonte != null && posicao >= 0 && posicao < codigoFonte.length()) {
-				char simbolo = codigoFonte.charAt(posicao);
-				return simbolo + " símbolo inválido";
-			}
+	// 		if (codigoFonte != null && posicao >= 0 && posicao < codigoFonte.length()) {
+	// 			char simbolo = codigoFonte.charAt(posicao);
+	// 			return simbolo + " símbolo inválido";
+	// 		}
 
-			return "símbolo inválido";
-		}
-		return "identificador inválido";
-	}
+	// 		return "símbolo inválido";
+	// 	}
+	// 	return "identificador inválido";
+	// }
 }
