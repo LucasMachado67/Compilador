@@ -320,11 +320,12 @@ public class Interface extends JFrame {
 					   System.out.println(e2.getMessage() + " em " + e2.getPosition());
 					   int linha = calcularLinha(codigoFonte, e2.getPosition());
 					   String encontrado = extrairLexemeNaPosicao(codigoFonte, e2.getPosition());
-					   mostrarErro(linha, "encontrado " + encontrado + " " + e2.getMessage());
+					   mostrarErro(linha, "encontrado " + encontrado + ", " + e2.getMessage());
 					   
 				   } catch (SemanticError e3) {
 					   erroOcorrido = true;
-					   e3.printStackTrace();
+					   int linha = calcularLinha(codigoFonte, e3.getPosition());
+					   mostrarErro(linha, e3.getMessage());
 				   }
 				if (!erroOcorrido) {
 					StringBuilder sb = new StringBuilder();
@@ -433,29 +434,44 @@ public class Interface extends JFrame {
 	
 	private String extrairLexemeNaPosicao(String codigo, int posicao) {
 	    if (posicao < 0 || posicao >= codigo.length()) {
-	        return "EOF";
-	    }  
-	    char c = codigo.charAt(posicao);
-	    if ("(){}[];=+-*/<>".indexOf(c) != -1) {
-	        return String.valueOf(c);
-	    }
-	    int fim = posicao;
-	    while (fim < codigo.length()) {
-	        char atual = codigo.charAt(fim);
-	        if (Character.isWhitespace(atual) || "(){}[];=+-*/<>".indexOf(atual) != -1) {
-	            if ((atual == ',' || atual == '.') && fim + 1 < codigo.length() && Character.isDigit(codigo.charAt(fim + 1))) {
-	                fim++; 
-	                continue;
-	            }
-	            break;
-	        }
-	        fim++;
-	    }
-	    if (codigo.substring(posicao, fim) != ""){	    	
-	    		return codigo.substring(posicao, fim);
-	    }else {
-	    	return "EOF";
-	    }
+			return "EOF";
+		}
+
+		char c = codigo.charAt(posicao);
+		if (c == '<' && posicao + 1 < codigo.length()) {
+			char prox = codigo.charAt(posicao + 1);
+			if (prox == '-' || prox == '>') {
+				return codigo.substring(posicao, posicao + 2);
+			}
+		}
+		if (c == '"') {
+			int fim = codigo.indexOf('"', posicao + 1);
+			if (fim != -1) {
+				return codigo.substring(posicao, fim + 1);
+			}
+			return codigo.substring(posicao);
+		}
+
+		if ("(){}[],;=+-*/<>".indexOf(c) != -1) {
+			return String.valueOf(c);
+		}
+
+		int fim = posicao;
+		while (fim < codigo.length()) {
+			char atual = codigo.charAt(fim);
+			if (Character.isWhitespace(atual) || "(){}[],;=+-*/<>\"".indexOf(atual) != -1) {
+				if ((atual == ',' || atual == '.') && fim + 1 < codigo.length()
+						&& Character.isDigit(codigo.charAt(fim + 1))) {
+					fim++;
+					continue;
+				}
+				break;
+			}
+			fim++;
+		}
+
+		String lexema = codigo.substring(posicao, fim);
+		return lexema.isEmpty() ? "EOF" : lexema;
 	}
 	
 	public int calcularLinha(String textoCompleto, int position) {

@@ -141,81 +141,81 @@ public interface ParserConstants
     String[] PARSER_ERROR =
     {
         "",
-        "Era esperado fim de programa",
-        "Era esperado pr",
-        "Era esperado \",\"",
-        "Era esperado \"[\"",
-        "Era esperado \"]\"",
-        "Era esperado \"(\"",
-        "Era esperado \")\"",
-        "Era esperado \"{\"",
-        "Era esperado \"}\"",
-        "Era esperado \"+\"",
-        "Era esperado \"-\"",
-        "Era esperado \"*\"",
-        "Era esperado \"/\"",
-        "Era esperado \"<-\"",
-        "Era esperado \"=\"",
-        "Era esperado \"<>\"",
-        "Era esperado \"<\"",
-        "Era esperado \">\"",
-        "Era esperado and",
-        "Era esperado false",
-        "Era esperado if",
-        "Era esperado in",
-        "Era esperado isFalseDo",
-        "Era esperado isTrueDo",
-        "Era esperado module",
-        "Era esperado not",
-        "Era esperado or",
-        "Era esperado out",
-        "Era esperado true",
-        "Era esperado while",
-        "Era esperado int",
-        "Era esperado float",
-        "Era esperado string",
-        "Era esperado bool",
-        "Era esperado constante_int",
-        "Era esperado constante_float",
-        "Era esperado constante_string",
-        "<programa> inválido",
-        "<declaracao_variaveis> inválido",
-        "<lista_comandos> inválido",
-        "<resto_comandos> inválido",
-        "<lista_variaveis> inválido",
-        "<resto_variaveis> inválido",
-        "<comando> inválido",
-        "<id_opcional> inválido",
-        "<identificador> inválido",
-        "<identificador_uso> inválido",
-        "<atribuicao> inválido",
-        "<resto_atribuicao> inválido",
-        "<entrada> inválido",
-        "<saida> inválido",
-        "<selecao> inválido",
-        "<ramo_selecao> inválido",
-        "<repeticao> inválido",
-        "<tipo_repeticao> inválido",
-        "<expressao> inválido",
-        "<lista_identificadores> inválido",
-        "<resto_identificadores> inválido",
-        "<id_exp> inválido",
-        "<resto_id_exp> inválido",
-        "<lista_expressoes> inválido",
-        "<resto_expressoes> inválido",
-        "<opcional_false> inválido",
-        "<opcional_true> inválido",
-        "<termo_logico> inválido",
-        "<expressao_> inválido",
-        "<relacional> inválido",
-        "<relacional_> inválido",
-        "<operador_relacional> inválido",
-        "<aritmetica> inválido",
-        "<termo_aritmetico> inválido",
-        "<termo_aritmetico_> inválido",
-        "<aritmetica_> inválido",
-        "<fator> inválido",
-        "<identificador_expressao> inválido",
-        "<vetor> inválido"
+        "erro sintático", //"Era esperado fim de programa"
+        "erro sintático", //"Era esperado pr"
+        "erro sintático", //"Era esperado \",\""
+        "erro sintático", //"Era esperado \"[\""
+        "erro sintático", //"Era esperado \"]\""
+        "erro sintático", //"Era esperado \"(\""
+        "erro sintático", //"Era esperado \")\""
+        "erro sintático", //"Era esperado \"{\""
+        "erro sintático", //"Era esperado \"}\""
+        "erro sintático", //"Era esperado \"+\""
+        "erro sintático", //"Era esperado \"-\""
+        "erro sintático", //"Era esperado \"*\""
+        "erro sintático", //"Era esperado \"/\""
+        "erro sintático", //"Era esperado \"<-\""
+        "erro sintático", //"Era esperado \"=\""
+        "erro sintático", //"Era esperado \"<>\""
+        "erro sintático", //"Era esperado \"<\""
+        "erro sintático", //"Era esperado \">\""
+        "erro sintático", //"Era esperado and"
+        "erro sintático", //"Era esperado false"
+        "erro sintático", //"Era esperado if"
+        "erro sintático", //"Era esperado in"
+        "erro sintático", //"Era esperado isFalseDo"
+        "erro sintático", //"Era esperado isTrueDo"
+        "erro sintático", //"Era esperado module"
+        "erro sintático", //"Era esperado not"
+        "erro sintático", //"Era esperado or"
+        "erro sintático", //"Era esperado out"
+        "erro sintático", //"Era esperado true"
+        "erro sintático", //"Era esperado while"
+        "erro sintático", //"Era esperado int"
+        "erro sintático", //"Era esperado float"
+        "erro sintático", //"Era esperado string"
+        "erro sintático", //"Era esperado bool"
+        "erro sintático", //"Era esperado constante_int"
+        "erro sintático", //"Era esperado constante_float"
+        "erro sintático", //"Era esperado constante_string"
+        "erro sintático", //"<programa> inválido"
+        "erro sintático", //"<declaracao_variaveis> inválido"
+        "erro sintático", //"<lista_comandos> inválido"
+        "erro sintático", //"<resto_comandos> inválido"
+        "erro sintático", //"<lista_variaveis> inválido"
+        "erro sintático", //"<resto_variaveis> inválido"
+        "erro sintático", //"<comando> inválido"
+        "erro sintático", //"<id_opcional> inválido"
+        "erro sintático", //"<identificador> inválido"
+        "erro sintático", //"<identificador_uso> inválido"
+        "erro sintático", //"<atribuicao> inválido"
+        "erro sintático", //"<resto_atribuicao> inválido"
+        "erro sintático", //"<entrada> inválido"
+        "erro sintático", //"<saida> inválido"
+        "erro sintático", //"<selecao> inválido"
+        "erro sintático", //"<ramo_selecao> inválido"
+        "erro sintático", //"<repeticao> inválido"
+        "erro sintático", //"<tipo_repeticao> inválido"
+        "erro sintático", //"<expressao> inválido"
+        "erro sintático", //"<lista_identificadores> inválido"
+        "erro sintático", //"<resto_identificadores> inválido"
+        "erro sintático", //"<id_exp> inválido"
+        "erro sintático", //"<resto_id_exp> inválido"
+        "erro sintático", //"<lista_expressoes> inválido"
+        "erro sintático", //"<resto_expressoes> inválido"
+        "erro sintático", //"<opcional_false> inválido"
+        "erro sintático", //"<opcional_true> inválido"
+        "erro sintático", //"<termo_logico> inválido"
+        "erro sintático", //"<expressao_> inválido"
+        "erro sintático", //"<relacional> inválido"
+        "erro sintático", //"<relacional_> inválido"
+        "erro sintático", //"<operador_relacional> inválido"
+        "erro sintático", //"<aritmetica> inválido"
+        "erro sintático", //"<termo_aritmetico> inválido"
+        "erro sintático", //"<termo_aritmetico_> inválido"
+        "erro sintático", //"<aritmetica_> inválido"
+        "erro sintático", //"<fator> inválido"
+        "erro sintático", //"<identificador_expressao> inválido"
+        "erro sintático" //"<vetor> inválido"
     };
 }

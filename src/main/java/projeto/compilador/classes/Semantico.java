@@ -15,8 +15,10 @@ public class Semantico implements Constants {
    private String operadorRelacional;
    private Map<String, String> variaveisDeclaradas = new LinkedHashMap<>();
    private Set<String> variaveisUtilizadas = new HashSet<>();
+   private Map<String, Integer> posicoesDeclaracao = new LinkedHashMap<>();
    private String identificadorAtual;
    private String tipoIdentificadorAtual;
+   private int posicaoIdentificadorAtual = -1;
    private Stack<String> pilhaRotulos = new Stack<>();
    private int contadorRotulo = 0;
    private boolean acessandoVetor = false;
@@ -44,7 +46,7 @@ public class Semantico implements Constants {
          case 117: acao117(); break;
          case 118: acao118(); break;
          case 119: acao119(); break;
-         case 120: acao120(); break;
+         case 120: acao120(token); break;
          case 121: acao121(token); break;
          case 122: acao122(); break;
          case 123: acao123(); break;
@@ -74,7 +76,19 @@ public class Semantico implements Constants {
       codigoObjeto.append(".entrypoint\n");
 }
 
-   private void acao102() {
+   private void acao102() throws SemanticError {
+      // Toda variável declarada precisa aparecer como destino de atribuição
+      // (ação #106) ou como destino de uma leitura (ação #108).
+      for (String nome : variaveisDeclaradas.keySet()) {
+         if (!variaveisUtilizadas.contains(nome)) {
+            int posicao = posicoesDeclaracao.getOrDefault(nome, -1);
+            throw new SemanticError(
+               nome + " identificador declarado, não utilizado",
+               posicao
+            );
+         }
+      }
+
       codigoObjeto.append("ret\n");
       codigoObjeto.append("}\n");
       codigoObjeto.append("}");
@@ -83,15 +97,18 @@ public class Semantico implements Constants {
    private void acao103(Token token) {
       identificadorAtual = token.getLexeme();
       tipoIdentificadorAtual = obterTipo(token);
+      posicaoIdentificadorAtual = token.getPosition();
    }
 
    private void acao104() {
       variaveisDeclaradas.put(identificadorAtual, tipoIdentificadorAtual);
+      posicoesDeclaracao.put(identificadorAtual, posicaoIdentificadorAtual);
    }
 
    private void acao105(Token token) {
       String tamanho = token.getLexeme();
       variaveisDeclaradas.put(identificadorAtual, tipoIdentificadorAtual + "[]");
+      posicoesDeclaracao.put(identificadorAtual, posicaoIdentificadorAtual);
 
       codigoObjeto.append("ldc.i4 " + tamanho + "\n");
       codigoObjeto.append("newarr " + obterTipoCLR(tipoIdentificadorAtual) + "\n");
@@ -100,6 +117,8 @@ public class Semantico implements Constants {
    
    private void acao106() {
       pilhaTipos.pop();
+      // A variável do lado esquerdo de uma atribuição conta como utilizada.
+      variaveisUtilizadas.add(identificadorAtual);
       String tipoBase = obterTipoBase(tipoIdentificadorAtual);
 
       if ("int64".equals(tipoBase)) {
@@ -120,6 +139,8 @@ public class Semantico implements Constants {
    }
 
    private void acao108() {
+      // A variável informada em um comando de entrada conta como utilizada.
+      variaveisUtilizadas.add(identificadorAtual);
       String tipoBase = obterTipoBase(tipoIdentificadorAtual);
 
       codigoObjeto.append("call string [mscorlib]System.Console::ReadLine()\n");
@@ -238,8 +259,18 @@ public class Semantico implements Constants {
       codigoObjeto.append("ldc.i4.0\n");
    }
 
-   private void acao120() {
-      String tipo = pilhaTipos.pop();
+   private void acao120(Token token) throws SemanticError {
+      String tipo = pilhaTipos.isEmpty() ? "" : pilhaTipos.peek();
+
+      if (!"bool".equals(tipo)) {
+         int posicao = token == null ? -1 : token.getPosition();
+         throw new SemanticError(
+            "tipo incompatível em operador lógico not",
+            posicao
+         );
+      }
+
+      pilhaTipos.pop();
       pilhaTipos.push("bool");
       codigoObjeto.append("ldc.i4.1\n");
       codigoObjeto.append("xor\n");
@@ -338,8 +369,6 @@ public class Semantico implements Constants {
 
       String tipo = variaveisDeclaradas.get(nome);
 
-      variaveisUtilizadas.add(nome);
-      
       codigoObjeto.append("ldloc " + nome + "\n");
       if ("int64".equals(tipo)){
          codigoObjeto.append("conv.r8\n");
